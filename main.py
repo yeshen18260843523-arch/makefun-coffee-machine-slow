@@ -1,38 +1,35 @@
-"""Monday, as explained by the office coffee machine.
+"""Monday lid-tapping negotiation, as explained by the machine itself.
 
-The machine is not broken and it is not being difficult. It has
-simply seen the inbox, done the maths on everyone's courage, and
-chosen a responsible dispensing speed for the first morning back.
+The premise is simple: nobody asked the coffee machine how their
+weekend went, and the beans have now organized. This module delivers the
+machine's official one-line statement on the resulting Monday slowdown.
 """
 
-import os
+from pathlib import Path
 
-MONDAY_CONFESSION = (
-    "It's Monday: I brewed your courage, but I'm drip-feeding it so "
-    "neither of us has to face the inbox all at once."
+# The machine's statement, delivered with a straight face and a slow drip.
+UNIONIZED_BEANS_STATEMENT = (
+    "Sorry, the beans came back unionized from the weekend and now "
+    "Monday starts whenever the first mug stops tapping my lid."
 )
 
-
-def slow_pour() -> str:
-    """Yield the machine's excuse at its preferred Monday pace."""
-    return MONDAY_CONFESSION
+ENTRY_DESTINATION = Path("/output/entry.txt")
 
 
-def serve_eventually() -> None:
-    confession = slow_pour()
-    assert "\n" not in confession and len(confession) <= 160, (
-        "Monday courage must arrive as one line, however slowly"
-    )
-    print(confession)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as cup:
-            cup.write(confession + "\n")
-    except OSError:
-        # If the output folder will not take the cup, the excuse is
-        # still served on stdout, slowly and with feeling.
-        pass
+def brew_the_excuse() -> str:
+    """Return the machine's official statement."""
+    return UNIONIZED_BEANS_STATEMENT
+
+
+def serve_one_line() -> None:
+    """Write the statement to the entry file and announce it aloud."""
+    statement = brew_the_excuse()
+    assert "\n" not in statement, "the machine gets one line, no encore"
+    assert len(statement) <= 160, "the excuse must fit the contest limit"
+    ENTRY_DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_DESTINATION.write_text(statement + "\n", encoding="utf-8")
+    print(statement)
 
 
 if __name__ == "__main__":
-    serve_eventually()
+    serve_one_line()
