@@ -1,8 +1,8 @@
 """Monday lid-tapping negotiation, as explained by the machine itself.
 
-The premise is simple: nobody asked the coffee machine how their
-weekend went, and the beans have now organized. This module delivers the
-machine's official one-line statement on the resulting Monday slowdown.
+The premise is simple: nobody asked the beans how their weekend went,
+and the beans have now organized. This module delivers the machine's
+official one-line statement on the resulting Monday slowdown.
 """
 
 from pathlib import Path
@@ -17,7 +17,7 @@ ENTRY_DESTINATION = Path("/output/entry.txt")
 
 
 def brew_the_excuse() -> str:
-    """Return the machine's official statement."""
+    """Return the excuse exactly as the machine would mutter it."""
     return UNIONIZED_BEANS_STATEMENT
 
 
