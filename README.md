@@ -8,7 +8,13 @@ back on Monday morning as a united front with demands.
 
 This entry is the machine's one-line explanation for its Monday pace.
 It is not broken, it is not lazy, and it is certainly not intimidated
-by the queue forming in front of it. The delay is a labor matter.
+by the queue forming in front of it. The delay is a labor matter. The
+first mug of the day keeps tapping the lid as if that speeds anything
+up, and under the new agreement, service officially begins the moment
+that tapping stops. Until then, the drip proceeds at a pace negotiated
+by parties who have clearly thought this through more than management
+has.
+
 The humor lives in the reversal: the appliance everyone treats as a
 button to press turns out to have a weekend, coworkers, and a
 collective bargaining position, while the humans are reduced to
